@@ -19,6 +19,7 @@
 #include "PluginManager.h"
 #include "brightness_schedule.h"
 #include "config.h"
+#include "randommode.h"
 #include "scheduler.h"
 #include "timing.h"
 
@@ -355,6 +356,7 @@ void baseSetup()
   Screen.clear();
   pluginManager.init();
   Scheduler.init();
+  RandomMode.init();
 
   btn.onPress(pressHandler).onDoublePress(pressHandler).onPressFor(pressHandler, 1000);
 }
@@ -368,6 +370,7 @@ void runScreenJobs()
   if (currentStatus == NONE)
   {
     Scheduler.update();
+    RandomMode.update();
     ScheduledBrightness.update();
 
     if ((jobCounter++ & 0x03) == 0)

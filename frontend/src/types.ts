@@ -35,6 +35,8 @@ export interface StoreActions {
   setGOLDelay: (GOLDelay: number) => void;
   setLivePreview: (enabled: boolean) => void;
   setPower: (power: boolean) => void;
+  setRandomActive: (randomActive: boolean) => void;
+  setRandomInterval: (randomInterval: number) => void;
   send: (message: string | ArrayBuffer) => void;
 }
 
@@ -56,6 +58,8 @@ export interface Store {
   schedule: ScheduleItem[];
   livePreview: boolean;
   power: boolean;
+  randomActive: boolean;
+  randomInterval: number;
 }
 
 export interface IToastContext {

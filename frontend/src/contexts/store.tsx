@@ -60,6 +60,8 @@ const [mainStore, setStore] = createStore<Store>({
   },
   artnetUniverse: 1,
   GOLDelay: 150,
+  randomActive: false,
+  randomInterval: 5,
   indexMatrix: [...new Array(256)].map((_, i) => i),
   leds: [...new Array(256)].fill(0),
   systemStatus: SYSTEM_STATUS.NONE,
@@ -87,6 +89,8 @@ const actions: StoreActions = {
   setBrightnessSchedule: set("brightnessSchedule"),
   setArtnetUniverse: set("artnetUniverse"),
   setGOLDelay: set("GOLDelay"),
+  setRandomActive: set("randomActive"),
+  setRandomInterval: set("randomInterval"),
   setIndexMatrix: set("indexMatrix"),
   setLeds: set("leds"),
   setSystemStatus: set("systemStatus"),
@@ -202,6 +206,14 @@ export const StoreProvider = (props?: { value?: Store; children?: JSX.Element })
 
           if (isValidBoolean(json.scheduleActive)) {
             actions.setIsActiveScheduler(json.scheduleActive);
+          }
+
+          if (isValidBoolean(json.randomActive)) {
+            actions.setRandomActive(json.randomActive);
+          }
+
+          if (isValidNumber(json.randomInterval)) {
+            actions.setRandomInterval(json.randomInterval);
           }
 
           if (isValidArray(json.schedule)) {

@@ -1,4 +1,5 @@
 #include "scheduler.h"
+#include "randommode.h"
 #include "websocket.h"
 
 #ifdef ESP32
@@ -62,6 +63,8 @@ void PluginScheduler::start()
   LOCK_SCHEDULE();
   if (!schedule.empty())
   {
+    // random mode and the scheduler are mutually exclusive
+    RandomMode.setActive(false);
     currentIndex = 0;
     lastSwitch = millis();
     isActive = true;

@@ -31,6 +31,8 @@ interface SidebarProps {
   onArtnetChange: (value: number, shouldSend?: boolean) => void;
   onPersistPlugin: () => void;
   onGOLDelayChange: (value: number, shouldSend?: boolean) => void;
+  onRandomToggle: (active: boolean) => void;
+  onRandomIntervalChange: (value: number, shouldSend?: boolean) => void;
 }
 
 const toPercent = (value: number) => `${Math.round((value / 255) * 100)}%`;
@@ -67,7 +69,8 @@ export const Sidebar: Component<SidebarProps> = (props) => {
       >
         <SidebarSection title="Display Mode">
           <select
-            class="input"
+            class="input disabled:cursor-not-allowed disabled:opacity-50"
+            disabled={store.randomActive}
             onChange={(e) => props.onPluginChange(parseInt(e.currentTarget.value, 10))}
             value={store?.plugin}
           >
@@ -75,10 +78,43 @@ export const Sidebar: Component<SidebarProps> = (props) => {
               {(plugin) => <option value={plugin.id}>{plugin.name}</option>}
             </For>
           </select>
-          <button type="button" onClick={props.onPersistPlugin} class="btn w-full">
+          <button
+            type="button"
+            onClick={props.onPersistPlugin}
+            disabled={store.randomActive}
+            class="btn w-full disabled:cursor-not-allowed disabled:opacity-50"
+          >
             <i class="fa-regular fa-star" />
             Set as default
           </button>
+          <label class="flex cursor-pointer items-center justify-between gap-3 text-sm">
+            <span>Random animation</span>
+            <input
+              type="checkbox"
+              class="switch"
+              checked={store.randomActive}
+              onChange={(e) => props.onRandomToggle(e.currentTarget.checked)}
+            />
+          </label>
+          <Show when={store.randomActive}>
+            <div class="space-y-2">
+              <div class="flex justify-between text-xs text-muted">
+                <label for="random-interval">Change every</label>
+                <span class="tabular-nums text-fg/80">{store.randomInterval} min</span>
+              </div>
+              <input
+                id="random-interval"
+                type="range"
+                min="1"
+                max="60"
+                value={store.randomInterval}
+                onInput={(e) => props.onRandomIntervalChange(parseInt(e.currentTarget.value, 10))}
+                onPointerUp={(e) =>
+                  props.onRandomIntervalChange(parseInt(e.currentTarget.value, 10), true)
+                }
+              />
+            </div>
+          </Show>
         </SidebarSection>
       </Show>
 
