@@ -26,7 +26,7 @@
     "@solidjs/vite-plugin": "^3.0.1",
     "@types/node": "^26.6.11",
     "@types/offscreencanvas": "^2019.7.3",
-    "autoprefixer": "^10.7.0",
+    "autoprefixer": "^10.7.1",
     "postcss": "^8.5.34",
     "tailwindcss": "^4.3.5",
     "typescript": "^7.0.2",
