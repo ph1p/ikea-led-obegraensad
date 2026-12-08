@@ -85,8 +85,8 @@ Open **Settings → MQTT / Home Assistant** in the Web GUI, enter your broker an
 appears in Home Assistant as the device `OBEGRÄNSAD LED`, no YAML needed.
 
 Without a broker, use one of the community HACS integrations, which talk to the HTTP API and the WebSocket:
-[IKEA OBEGRÄNSAD Led](https://github.com/lucaam/ikea-obegransad-led) (most features, including firmware updates
-from Home Assistant) or [ikea-led-obegraensad-Home-Assistant-Integration](https://github.com/HennieLP/ikea-led-obegraensad-Home-Assistant-Integration).
+[IKEA OBEGRÄNSAD Led](https://github.com/lucaam/ikea-obegransad-led) (most features, a dashboard card with the
+live display and drawing, firmware updates from Home Assistant) or [ikea-led-obegraensad-Home-Assistant-Integration](https://github.com/HennieLP/ikea-led-obegraensad-Home-Assistant-Integration).
 You can also call the HTTP API with `rest_command`. All of them are described in the
 [Home Assistant guide](https://ph1p.github.io/ikea-led-obegraensad/integrations/home-assistant).
 
