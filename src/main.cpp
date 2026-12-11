@@ -30,6 +30,7 @@
 #include "plugins/BreakoutPlugin.h"
 #include "plugins/BubblesPlugin.h"
 #include "plugins/CheckerboardPlugin.h"
+#include "plugins/ChristmasTreePlugin.h"
 #include "plugins/CirclePlugin.h"
 #include "plugins/CometPlugin.h"
 #include "plugins/DDPPlugin.h"
@@ -48,6 +49,8 @@
 #include "plugins/RainPlugin.h"
 #include "plugins/ScanlinesPlugin.h"
 #include "plugins/SnakePlugin.h"
+#include "plugins/SnowfallPlugin.h"
+#include "plugins/SnowflakePlugin.h"
 #include "plugins/SpaceInvadersPlugin.h"
 #include "plugins/SparkleFieldPlugin.h"
 #include "plugins/SpotlightPlugin.h"
@@ -60,8 +63,10 @@
 #include "plugins/WavePlugin.h"
 
 #ifdef ENABLE_SERVER
+#include "plugins/AdventCandlesPlugin.h"
 #include "plugins/AnimationPlugin.h"
 #include "plugins/BigClockPlugin.h"
+#include "plugins/ChristmasCountdownPlugin.h"
 #include "plugins/ClockPlugin.h"
 #include "plugins/FractalClockPlugin.h"
 #include "plugins/SmokeClockPlugin.h"
@@ -335,6 +340,16 @@ void baseSetup()
   pluginManager.addPlugin(new ArtNetPlugin());
   pluginManager.addPlugin(new SmokeClockPlugin());
   pluginManager.addPlugin(new FractalClockPlugin());
+#endif
+
+  // Christmas, registered last: the ids of the plugins above stay as they were (the startup
+  // plugin and automations use them). The calendar ones need network time.
+  pluginManager.addPlugin(new ChristmasTreePlugin());
+  pluginManager.addPlugin(new SnowfallPlugin());
+  pluginManager.addPlugin(new SnowflakePlugin());
+#ifdef ENABLE_SERVER
+  pluginManager.addPlugin(new AdventCandlesPlugin());
+  pluginManager.addPlugin(new ChristmasCountdownPlugin());
 #endif
 
   Screen.clear();

@@ -64,9 +64,15 @@ the MQTT `plugin/set` topic also accepts.
 | 40 | ArtNet | Network stream |
 | 41 | SmokeClock | Clock |
 | 42 | FractalClock | Clock |
+| 43 | Christmas Tree | Animation |
+| 44 | Snowfall | Animation |
+| 45 | Snowflake | Animation |
+| 46 | Advent Candles | Calendar |
+| 47 | Christmas Countdown | Calendar |
 
-Plugins 33 to 42 need `ENABLE_SERVER`. Clocks need network time (NTP), and the Weather plugin
-needs internet access.
+Plugins 33 to 42, 46 and 47 need `ENABLE_SERVER`. Clocks and calendars need network time (NTP),
+and the Weather plugin needs internet access. Without `ENABLE_SERVER` the Christmas Tree,
+Snowfall and Snowflake plugins come right after Tron.
 
 ## Notable plugins
 
@@ -75,6 +81,14 @@ needs internet access.
 **Clock**, **Big Clock**, **Ticking Clock**, **PongClock**, **SmokeClock** and **FractalClock** show
 the local time. Set your time zone in **Settings → Time**, otherwise the time is off by your UTC
 offset.
+
+### Christmas
+
+**Christmas Tree** has a pulsing star that sparkles, a garland of running lights and twinkling
+baubles. **Snowfall** piles the snow up at the bottom until it melts away, **Snowflake** grows a
+new snowflake from the center every ten seconds. **Advent Candles** lights one more candle every
+Sunday of Advent (all four out of Advent), **Christmas Countdown** shows the days until Christmas
+and the tree on Christmas Day. The last two read the date from the network time, like the clocks.
 
 ### Weather
 
