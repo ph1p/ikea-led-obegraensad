@@ -19,6 +19,13 @@ inline bool getSyncedLocalTime(struct tm &timeInfo)
   return timeInfo.tm_year > (2016 - 1900);
 }
 
+// Whether the clock was set (by NTP), e.g. for clock plugins' isAvailable()
+inline bool isTimeSynced()
+{
+  struct tm timeInfo;
+  return getSyncedLocalTime(timeInfo);
+}
+
 /**
  * Non-blocking delay helper class
  *

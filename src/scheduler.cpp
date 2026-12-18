@@ -40,6 +40,7 @@ void PluginScheduler::clearSchedule(bool emptyStorage)
   LOCK_SCHEDULE();
   currentIndex = 0;
   isActive = false;
+  waitingForAvailable = false;
 #ifdef ENABLE_STORAGE
   if (emptyStorage)
   {
@@ -106,7 +107,20 @@ void PluginScheduler::update()
     return;
 
   unsigned long currentTime = millis();
-  if (currentTime - lastSwitch >= schedule[currentIndex].duration)
+
+  // nothing was available: switch as soon as an entry is
+  if (waitingForAvailable)
+  {
+    lastSwitch = currentTime;
+    switchToCurrentPlugin();
+    return;
+  }
+
+  // move on early when the current plugin has nothing to show anymore
+  Plugin *current = pluginManager.getPluginById(schedule[currentIndex].pluginId);
+  bool currentAvailable = current && current->isAvailable();
+
+  if (!currentAvailable || currentTime - lastSwitch >= schedule[currentIndex].duration)
   {
     currentIndex = (currentIndex + 1) % schedule.size();
     lastSwitch = currentTime;
@@ -117,13 +131,26 @@ void PluginScheduler::update()
 void PluginScheduler::switchToCurrentPlugin()
 {
   LOCK_SCHEDULE();
-  if (currentIndex < schedule.size())
+  if (schedule.empty())
+    return;
+
+  // starting at currentIndex, switch to the first plugin that is available
+  for (size_t checked = 0; checked < schedule.size(); checked++)
   {
-    pluginManager.setActivePluginById(schedule[currentIndex].pluginId);
+    Plugin *plugin = pluginManager.getPluginById(schedule[currentIndex].pluginId);
+    if (plugin && plugin->isAvailable())
+    {
+      waitingForAvailable = false;
+      pluginManager.setActivePluginById(schedule[currentIndex].pluginId);
 #ifdef ENABLE_SERVER
-    sendInfo();
+      sendInfo();
 #endif
+      return;
+    }
+    currentIndex = (currentIndex + 1) % schedule.size();
   }
+  // none is available: keep showing the current plugin, try again next update()
+  waitingForAvailable = true;
 }
 
 void PluginScheduler::init()
