@@ -131,3 +131,9 @@ const char *ChristmasCountdownPlugin::getName() const
 {
   return "Christmas Countdown";
 }
+
+bool ChristmasCountdownPlugin::isAvailable() const
+{
+  // only from the first Sunday of Advent to Christmas Day
+  return christmas::isSeason(christmas::Season::Advent);
+}

@@ -71,3 +71,9 @@ const char *TickingClockPlugin::getName() const
 {
   return "Ticking Clock";
 }
+
+bool TickingClockPlugin::isAvailable() const
+{
+  // without a synced clock there is no time to show
+  return isTimeSynced();
+}

@@ -74,4 +74,5 @@ public:
   void loop() override;
   void teardown() override;
   const char *getName() const override;
+  bool isAvailable() const override;
 };

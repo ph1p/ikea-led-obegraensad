@@ -423,3 +423,9 @@ const char *PongClockPlugin::getName() const
 {
   return "PongClock";
 }
+
+bool PongClockPlugin::isAvailable() const
+{
+  // without a synced clock there is no time to show
+  return isTimeSynced();
+}

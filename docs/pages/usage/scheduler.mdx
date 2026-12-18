@@ -16,6 +16,18 @@ starts immediately. Use the controls on the page to stop, start or clear it.
 To start the schedule automatically after a reboot, enable **Settings → Startup → Start plugin
 schedule on boot**.
 
+## Unavailable plugins
+
+Plugins with nothing to show are skipped, and the schedule moves on to the next entry:
+
+- the clock plugins until the time is synced over NTP,
+- Advent Candles and Christmas Countdown outside Advent (first Sunday of Advent to December 25),
+- Christmas Tree, Snowfall and Snowflake outside the Christmas season (first Sunday of Advent to
+  January 6).
+
+A running plugin that becomes unavailable is replaced before its duration ends. If no entry is
+available, the current plugin stays until one is. Choosing a plugin by hand always works.
+
 ## What stops the schedule
 
 Any manual plugin change stops a running schedule:

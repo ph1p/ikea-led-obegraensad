@@ -12,6 +12,18 @@ constexpr uint8_t kSize = 16;
 constexpr unsigned long kFrameMs = 80;
 constexpr float kTau = 6.2831853f;
 
+enum class Season
+{
+  // from the first Sunday of Advent to Christmas Day (December 25)
+  Advent,
+  // from the first Sunday of Advent to Epiphany (January 6)
+  Christmas,
+};
+
+// Whether today is in the season, for the plugins' isAvailable(). Without a
+// synced clock the date is unknown: true then, so no plugin disappears.
+bool isSeason(Season season);
+
 // lights a LED, the brighter value wins; outside the matrix: nothing
 void plot(int x, int y, float value);
 float randomFloat(float low, float high);

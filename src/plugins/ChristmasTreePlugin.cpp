@@ -22,3 +22,9 @@ const char *ChristmasTreePlugin::getName() const
 {
   return "Christmas Tree";
 }
+
+bool ChristmasTreePlugin::isAvailable() const
+{
+  // only from the first Sunday of Advent to Epiphany
+  return christmas::isSeason(christmas::Season::Christmas);
+}
