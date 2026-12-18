@@ -133,3 +133,9 @@ const char *SnowflakePlugin::getName() const
 {
   return "Snowflake";
 }
+
+bool SnowflakePlugin::isAvailable() const
+{
+  // only from the first Sunday of Advent to Epiphany
+  return christmas::isSeason(christmas::Season::Christmas);
+}

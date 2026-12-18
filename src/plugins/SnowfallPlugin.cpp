@@ -126,3 +126,9 @@ const char *SnowfallPlugin::getName() const
 {
   return "Snowfall";
 }
+
+bool SnowfallPlugin::isAvailable() const
+{
+  // only from the first Sunday of Advent to Epiphany
+  return christmas::isSeason(christmas::Season::Christmas);
+}

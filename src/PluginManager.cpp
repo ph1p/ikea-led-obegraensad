@@ -31,6 +31,11 @@ void Plugin::teardown()
 void Plugin::loop()
 {
 }
+
+bool Plugin::isAvailable() const
+{
+  return true;
+}
 void Plugin::websocketHook(JsonDocument &request)
 {
 }
@@ -139,6 +144,11 @@ Plugin *PluginManager::findPlugin(int pluginId) const
     }
   }
   return nullptr;
+}
+
+Plugin *PluginManager::getPluginById(int pluginId) const
+{
+  return findPlugin(pluginId);
 }
 
 bool PluginManager::mustDefer() const

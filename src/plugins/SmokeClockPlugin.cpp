@@ -1,4 +1,5 @@
 #include "plugins/SmokeClockPlugin.h"
+#include "timing.h"
 #include <math.h>
 
 // --- Tunables ------------------------------------------------------------
@@ -389,4 +390,10 @@ void SmokeClockPlugin::teardown()
 const char *SmokeClockPlugin::getName() const
 {
   return "SmokeClock";
+}
+
+bool SmokeClockPlugin::isAvailable() const
+{
+  // without a synced clock there is no time to show
+  return isTimeSynced();
 }

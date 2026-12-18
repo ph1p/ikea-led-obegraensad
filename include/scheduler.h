@@ -20,6 +20,8 @@ private:
   PluginScheduler() = default;
   unsigned long lastSwitch = 0;
   size_t currentIndex = 0;
+  // no scheduled plugin was available at the last switch
+  bool waitingForAvailable = false;
 
   bool needsPersist = false;
   unsigned long lastPersistRequest = 0;

@@ -27,4 +27,5 @@ public:
   void setup() override;
   void loop() override;
   const char *getName() const override;
+  bool isAvailable() const override;
 };
