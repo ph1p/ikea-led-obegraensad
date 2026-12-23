@@ -61,6 +61,14 @@ void Messages_::scroll()
     return;
   }
 
+  // Release the indicator pixel while the text/graph actually scrolls, so it
+  // doesn't stay frozen at its last blink value; the next second tick re-arms it.
+  if (indicatorProtected)
+  {
+    indicatorProtected = false;
+    Screen.clearProtectedPixel();
+  }
+
   // pause the active plugin, it would draw into the same buffer meanwhile
   const SYSTEM_STATUS previousStatus = currentStatus;
   currentStatus = LOADING;
@@ -113,16 +121,18 @@ void Messages_::scrollMessageEveryMinute()
       if (!activeMessages.empty())
       {
         uint8_t newIndicatorPixel = timeinfo.tm_sec & 0b00000001;
-        if (newIndicatorPixel != indicatorPixel)
+        if (newIndicatorPixel != indicatorPixel || !indicatorProtected)
         {
           indicatorPixel = newIndicatorPixel;
-          Screen.setPixel(0, 0, indicatorPixel);
+          indicatorProtected = true;
+          Screen.setProtectedPixel(indicatorPixel);
         }
       }
-      else if (indicatorPixel > 0)
+      else if (indicatorProtected)
       {
         indicatorPixel = 0;
-        Screen.setPixel(0, 0, indicatorPixel);
+        indicatorProtected = false;
+        Screen.clearProtectedPixel();
       }
       previousSecond = timeinfo.tm_sec;
     }

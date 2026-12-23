@@ -242,6 +242,18 @@ void Screen_::setPixel(uint8_t x, uint8_t y, uint8_t value, uint8_t brightness)
       value <= 0 || brightness <= 0 ? 0 : (brightness > MAX_BRIGHTNESS ? MAX_BRIGHTNESS : brightness);
 }
 
+void Screen_::setProtectedPixel(uint8_t value, uint8_t brightness)
+{
+  protectedPixelValue_ =
+      value <= 0 || brightness <= 0 ? 0 : (brightness > MAX_BRIGHTNESS ? MAX_BRIGHTNESS : brightness);
+  protectedPixelActive_ = true;
+}
+
+void Screen_::clearProtectedPixel()
+{
+  protectedPixelActive_ = false;
+}
+
 void Screen_::setCurrentRotation(int rotation, bool shouldPersist)
 {
   currentRotation = rotation & 0x3;
@@ -295,6 +307,10 @@ void Screen_::present()
 {
   PRESENT_GUARD;
   const bool updating = currentStatus == UPDATE;
+  if (!updating && protectedPixelActive_)
+  {
+    renderBuffer_[0] = protectedPixelValue_;
+  }
   // the update screen is drawn unrotated and without grays
   const uint8_t rotation = updating ? 0 : currentRotation;
   const uint8_t brightness = power_ ? brightness_ : 0;
