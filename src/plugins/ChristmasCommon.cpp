@@ -1,5 +1,6 @@
 #include "plugins/ChristmasCommon.h"
 #include "screen.h"
+#include "timing.h"
 #include <math.h>
 
 namespace christmas
@@ -191,5 +192,38 @@ void TreeArt::drawStar(float t)
       plot(point[0], point[1], kStarRay);
     }
   }
+}
+
+bool isSeason(Season season)
+{
+  struct tm now;
+  if (!getSyncedLocalTime(now))
+  {
+    return true;
+  }
+
+  // January 1 to 6
+  if (now.tm_mon == 0)
+  {
+    return season == Season::Christmas && now.tm_mday <= 6;
+  }
+
+  // the first Sunday of Advent is four Sundays before Christmas Day, the
+  // fourth Sunday of Advent is the last Sunday before it
+  struct tm christmasDay = {};
+  christmasDay.tm_year = now.tm_year;
+  christmasDay.tm_mon = 11;
+  christmasDay.tm_mday = 25;
+  christmasDay.tm_hour = 12;
+  mktime(&christmasDay);
+  const int fourthAdvent =
+      christmasDay.tm_yday - (christmasDay.tm_wday == 0 ? 7 : christmasDay.tm_wday);
+  const int firstAdvent = fourthAdvent - 21;
+
+  if (now.tm_yday < firstAdvent)
+  {
+    return false;
+  }
+  return season == Season::Christmas || now.tm_yday <= christmasDay.tm_yday;
 }
 } // namespace christmas

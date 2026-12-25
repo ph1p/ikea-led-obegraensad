@@ -35,6 +35,11 @@ public:
 
   void setId(int id);
   int getId() const;
+
+  // Whether the plugin has something to show right now. The scheduler skips
+  // plugins that return false. Also called while the plugin is not active, so
+  // it must be cheap and must not rely on loop() having run.
+  virtual bool isAvailable() const;
 };
 
 class PluginManager
@@ -84,6 +89,8 @@ public:
   // Returns false if no plugin has that id. On ESP32, once enableScreenTask()
   // was called, other tasks only queue the switch for the screen task.
   bool setActivePluginById(int pluginId);
+  // nullptr if no plugin has that id
+  Plugin *getPluginById(int pluginId) const;
   void dispatchWebsocketHook(JsonDocument &request);
   // Call before the screen task starts calling runActivePlugin()
   void enableScreenTask();

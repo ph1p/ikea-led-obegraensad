@@ -146,3 +146,9 @@ const char *AdventCandlesPlugin::getName() const
 {
   return "Advent Candles";
 }
+
+bool AdventCandlesPlugin::isAvailable() const
+{
+  // only from the first Sunday of Advent to Christmas Day
+  return christmas::isSeason(christmas::Season::Advent);
+}

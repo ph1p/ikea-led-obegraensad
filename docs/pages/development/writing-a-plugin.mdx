@@ -21,6 +21,7 @@ public:
   virtual void teardown();               // called before another plugin starts
   virtual void websocketHook(JsonDocument &request); // WebSocket events
   virtual const char *getName() const = 0;
+  virtual bool isAvailable() const;      // false: the scheduler skips the plugin
 };
 ```
 
@@ -164,6 +165,22 @@ On ESP32 the display runs in its own task. Plugin switches and WebSocket hooks a
 applied by that task, so `setup()`, `loop()`, `teardown()` and `websocketHook()` never run at the
 same time.
 :::
+
+## Availability
+
+Override `isAvailable()` when your plugin has nothing to show at times, for example before the
+clock is synced or outside a season. The [scheduler](/usage/scheduler#unavailable-plugins) skips
+plugins that return `false`:
+
+```cpp
+bool MyClockPlugin::isAvailable() const
+{
+  return isTimeSynced(); // from timing.h
+}
+```
+
+`isAvailable()` is also called while your plugin is not active, so `loop()` may not have run yet.
+Keep it cheap and do not block: it runs in the display task.
 
 ## Tips
 

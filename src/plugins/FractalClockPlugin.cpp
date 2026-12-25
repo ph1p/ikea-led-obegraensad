@@ -1,4 +1,5 @@
 #include "plugins/FractalClockPlugin.h"
+#include "timing.h"
 #include <math.h>
 
 // --- Tunables ------------------------------------------------------------
@@ -248,4 +249,10 @@ void FractalClockPlugin::teardown()
 const char *FractalClockPlugin::getName() const
 {
   return "FractalClock";
+}
+
+bool FractalClockPlugin::isAvailable() const
+{
+  // without a synced clock there is no time to show
+  return isTimeSynced();
 }

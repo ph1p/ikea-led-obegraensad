@@ -56,3 +56,9 @@ const char *ClockPlugin::getName() const
 {
   return "Clock";
 }
+
+bool ClockPlugin::isAvailable() const
+{
+  // without a synced clock there is no time to show
+  return isTimeSynced();
+}

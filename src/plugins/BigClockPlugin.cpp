@@ -46,3 +46,9 @@ const char *BigClockPlugin::getName() const
 {
   return "Big Clock";
 }
+
+bool BigClockPlugin::isAvailable() const
+{
+  // without a synced clock there is no time to show
+  return isTimeSynced();
+}
