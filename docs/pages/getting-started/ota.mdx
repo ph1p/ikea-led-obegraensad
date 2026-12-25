@@ -61,3 +61,16 @@ Run the normal upload command:
 ```bash
 pio run -e esp32dev -t upload
 ```
+
+## From Home Assistant
+
+The [IKEA OBEGRÄNSAD Led](https://github.com/lucaam/ikea-obegransad-led) integration for Home
+Assistant shows the latest [release](https://github.com/ph1p/ikea-led-obegraensad/releases) as a
+firmware update and installs it over Wi-Fi, the same way as the update page. It works on ESP32
+boards; ESP8266 boards have the Wi-Fi credentials compiled in, so update them by USB.
+
+- From v1.2.0 on, it recognizes the board and the version of an official build by itself. For
+  other builds, choose the board in the options of the integration.
+- Set the OTA credentials in the same options if you changed `OTA_USERNAME` and `OTA_PASSWORD`.
+- The settings stored on the lamp are kept. An official build replaces whatever a custom build
+  compiled in, such as its OTA credentials or a static IP address.
