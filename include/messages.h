@@ -77,6 +77,7 @@ private:
   int previousMinute = -1;
   int previousSecond = -1;
   int indicatorPixel = 0;
+  bool indicatorProtected = false;
 
 public:
   static Messages_ &getInstance();

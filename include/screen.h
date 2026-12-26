@@ -24,6 +24,10 @@ private:
   // back half of planes_; the timer swaps halves at the start of a PWM cycle,
   // so half-drawn frames are never shown and a tick only has to shift out data
   uint8_t renderBuffer_[ROWS * COLS];
+  // message indicator: when active, present() re-applies this value to pixel
+  // (0,0) after every plugin frame so a running animation can't mask it
+  bool protectedPixelActive_ = false;
+  uint8_t protectedPixelValue_ = 0;
   uint32_t planes_[2][GRAY_LEVELS][TOTAL_PIXELS / 32] = {};
   volatile uint8_t frontPlanes_ = 0;
   volatile bool planesReady_ = false;
@@ -82,6 +86,10 @@ public:
 
   void setPixel(uint8_t x, uint8_t y, uint8_t value, uint8_t brightness = MAX_BRIGHTNESS);
   void setPixelAtIndex(uint8_t index, uint8_t value, uint8_t brightness = MAX_BRIGHTNESS);
+  // reserve pixel (0,0) so present() re-applies it over every plugin frame
+  // (lets the message indicator stay visible over a running animation)
+  void setProtectedPixel(uint8_t value, uint8_t brightness = MAX_BRIGHTNESS);
+  void clearProtectedPixel();
 
   void setup();
 
