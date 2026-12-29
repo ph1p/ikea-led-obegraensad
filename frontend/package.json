@@ -9,15 +9,15 @@
     "serve": "vite preview"
   },
   "dependencies": {
-    "@radix-ui/react-separator": "^1.2.4",
-    "@radix-ui/react-slot": "^1.5.4",
-    "@solid-primitives/event-listener": "^3.0.1",
+    "@radix-ui/react-separator": "^1.2.5",
+    "@radix-ui/react-slot": "^1.5.5",
+    "@solid-primitives/event-listener": "^3.0.2",
     "@solid-primitives/intersection-observer": "^3.0.1",
-    "@solid-primitives/websocket": "^2.0.0",
-    "@solidjs/web": "^2.0.5",
+    "@solid-primitives/websocket": "^2.0.1",
+    "@solidjs/web": "^2.0.6",
     "@tailwindcss/postcss": "^4.3.5",
     "@tailwindcss/vite": "^4.3.5",
-    "solid-js": "^2.0.5",
+    "solid-js": "^2.0.6",
     "tailwind-merge": "^3.7.3",
     "tailwindcss-animate": "^1.0.7"
   },
@@ -30,7 +30,7 @@
     "postcss": "^8.5.35",
     "tailwindcss": "^4.3.5",
     "typescript": "^7.1.2",
-    "vite": "^8.4.4",
+    "vite": "^8.4.6",
     "vite-plugin-singlefile": "^2.3.4"
   },
   "packageManager": "pnpm@12.23.0"
