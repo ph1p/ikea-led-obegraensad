@@ -17,7 +17,7 @@ Home Assistant discovery, DDP and Art-Net.
 ## Features
 
 - **Web GUI** to draw live, import images, build animations, rotate the display and change settings
-- **42 plugins**: clocks (Pong, Smoke, Fractal, Big Clock), weather, games (Snake, Tetris, Breakout, Flappy Bird,
+- **48 plugins**: clocks (Pong, Smoke, Fractal, Big Clock), weather, games (Snake, Tetris, Breakout, Flappy Bird,
   Space Invaders), Game of Life, falling sand, fireworks, animations and more
 - **Plugin scheduler** that switches plugins every _n_ seconds, also from the hardware button
 - **Scheduled brightness** to dim the display at night, plus a display on/off switch

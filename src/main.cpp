@@ -44,6 +44,7 @@
 #include "plugins/LinesPlugin.h"
 #include "plugins/MatrixRainPlugin.h"
 #include "plugins/MeteorShowerPlugin.h"
+#include "plugins/NewYearPlugin.h"
 #include "plugins/PongClockPlugin.h"
 #include "plugins/RadarPlugin.h"
 #include "plugins/RainPlugin.h"
@@ -350,6 +351,7 @@ void baseSetup()
 #ifdef ENABLE_SERVER
   pluginManager.addPlugin(new AdventCandlesPlugin());
   pluginManager.addPlugin(new ChristmasCountdownPlugin());
+  pluginManager.addPlugin(new NewYearPlugin());
 #endif
 
   Screen.clear();

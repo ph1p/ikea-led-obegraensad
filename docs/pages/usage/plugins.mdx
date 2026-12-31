@@ -69,8 +69,9 @@ the MQTT `plugin/set` topic also accepts.
 | 45 | Snowflake | Animation |
 | 46 | Advent Candles | Calendar |
 | 47 | Christmas Countdown | Calendar |
+| 48 | New Year | Calendar |
 
-Plugins 33 to 42, 46 and 47 need `ENABLE_SERVER`. Clocks and calendars need network time (NTP),
+Plugins 33 to 42, 46, 47 and 48 need `ENABLE_SERVER`. Clocks and calendars need network time (NTP),
 and the Weather plugin needs internet access. Without `ENABLE_SERVER` the Christmas Tree,
 Snowfall and Snowflake plugins come right after Tron.
 
@@ -89,6 +90,14 @@ baubles. **Snowfall** piles the snow up at the bottom until it melts away, **Sno
 new snowflake from the center every ten seconds. **Advent Candles** lights one more candle every
 Sunday of Advent (all four out of Advent), **Christmas Countdown** shows the days until Christmas
 and the tree on Christmas Day. The last two read the date from the network time, like the clocks.
+
+### New Year
+
+**New Year** counts down to local New Year's midnight: days and hours (or hours and minutes on the
+last day), then large pulsing seconds in the final minute and ten seconds. At midnight it switches
+to a celebration with particle fireworks and a scrolling `HAPPY NEW YEAR` message. Without network
+time it shows a waiting animation; on January 1 it celebrates all day. Like the clocks, it needs
+`ENABLE_SERVER` and the time zone configured in **Settings → Time**.
 
 ### Weather
 
