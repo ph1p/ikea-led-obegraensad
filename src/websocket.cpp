@@ -1,5 +1,6 @@
 #include "PluginManager.h"
 #include "brightness_schedule.h"
+#include "randommode.h"
 #include "scheduler.h"
 
 #include <algorithm>
@@ -64,6 +65,8 @@ void sendInfo()
   JsonObject brightnessSchedule = jsonDocument["brightnessSchedule"].to<JsonObject>();
   ScheduledBrightness.writeToJson(brightnessSchedule);
   jsonDocument["scheduleActive"] = Scheduler.isActive;
+  jsonDocument["randomActive"] = RandomMode.isActive;
+  jsonDocument["randomInterval"] = RandomMode.intervalMinutes;
 
   JsonArray scheduleArray = jsonDocument["schedule"].to<JsonArray>();
   for (const auto &item : Scheduler.getSchedule())
@@ -202,6 +205,18 @@ void onWsEvent(AsyncWebSocket *server,
           else if (!strcmp(event, "persist-plugin"))
           {
             pluginManager.persistActivePlugin();
+            sendInfo();
+          }
+          else if (!strcmp(event, "random"))
+          {
+            if (wsRequest["interval"].is<int>())
+            {
+              RandomMode.setInterval(wsRequest["interval"].as<int>());
+            }
+            if (wsRequest["active"].is<bool>())
+            {
+              RandomMode.setActive(wsRequest["active"].as<bool>());
+            }
             sendInfo();
           }
           else if (!strcmp(event, "rotate"))

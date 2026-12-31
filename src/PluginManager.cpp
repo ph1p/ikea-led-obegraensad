@@ -1,4 +1,5 @@
 #include "PluginManager.h"
+#include "randommode.h"
 #include "scheduler.h"
 #ifdef ESP32
 #include <mutex>
@@ -47,7 +48,7 @@ void PluginManager::init()
 
 void PluginManager::renderPluginId(int pluginId)
 {
-  if (Scheduler.isActive)
+  if (Scheduler.isActive || RandomMode.isActive)
   {
     return;
   }
